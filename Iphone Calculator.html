@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ececec;
+}
+
+.calculator{
+    width:350px;
+    height:650px;
+    background:black;
+    border-radius:50px;
+    padding:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+.display{
+    height:160px;
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-end;
+    color:white;
+    font-size:70px;
+    padding-right:10px;
+    overflow:hidden;
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.row{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    width:70px;
+    height:70px;
+    border:none;
+    border-radius:50%;
+    font-size:30px;
+    cursor:pointer;
+    transition:0.15s;
+}
+
+.btn:hover{
+    filter:brightness(120%);
+}
+
+.btn:active{
+    transform:scale(0.95);
+}
+
+.light{
+    background:#a5a5a5;
+    color:black;
+}
+
+.dark{
+    background:#333333;
+    color:white;
+}
+
+.orange{
+    background:#ff9f0a;
+    color:white;
+}
+
+.zero{
+    width:152px;
+    border-radius:40px;
+    text-align:left;
+    padding-left:28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div id="display" class="display">0</div>
+
+    <div class="buttons">
+
+        <div class="row">
+            <button class="btn light">AC</button>
+            <button class="btn light">⌫</button>
+            <button class="btn light">%</button>
+            <button class="btn orange">÷</button>
+        </div>
+
+        <div class="row">
+            <button class="btn dark">7</button>
+            <button class="btn dark">8</button>
+            <button class="btn dark">9</button>
+            <button class="btn orange">×</button>
+        </div>
+
+        <div class="row">
+            <button class="btn dark">4</button>
+            <button class="btn dark">5</button>
+            <button class="btn dark">6</button>
+            <button class="btn orange">−</button>
+        </div>
+
+        <div class="row">
+            <button class="btn dark">1</button>
+            <button class="btn dark">2</button>
+            <button class="btn dark">3</button>
+            <button class="btn orange">+</button>
+        </div>
+
+        <div class="row">
+            <button class="btn dark zero">0</button>
+            <button class="btn dark">.</button>
+            <button class="btn orange">=</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+const buttons = document.querySelectorAll(".btn");
+
+let input = "";
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        let value = button.innerText;
+
+        // Clear
+        if(value === "AC"){
+            input = "";
+            display.innerText = "0";
+            return;
+        }
+
+        // Backspace
+        if(value === "⌫"){
+            input = input.slice(0,-1);
+            display.innerText = input || "0";
+            return;
+        }
+
+        // Percentage
+        if(value === "%"){
+            try{
+                let result = eval(
+                    input
+                    .replace(/×/g,"*")
+                    .replace(/÷/g,"/")
+                    .replace(/−/g,"-")
+                ) / 100;
+
+                input = result.toString();
+                display.innerText = input;
+            }
+            catch{
+                display.innerText = "Error";
+                input = "";
+            }
+            return;
+        }
+
+        // Equals
+        if(value === "="){
+
+            try{
+
+                let expression = input
+                .replace(/×/g,"*")
+                .replace(/÷/g,"/")
+                .replace(/−/g,"-");
+
+                let result = eval(expression);
+
+                display.innerText = result;
+                input = result.toString();
+
+            }
+            catch{
+                display.innerText = "Error";
+                input = "";
+            }
+
+            return;
+        }
+
+        input += value;
+        display.innerText = input;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
